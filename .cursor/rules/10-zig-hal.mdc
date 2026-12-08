@@ -1,0 +1,12 @@
+---
+description: Rules for Zig UEFI bootloader and Hardware Abstraction Layer (HAL)
+globs: ["boot/**/*.zig", "hal/**/*.zig"]
+alwaysApply: false
+---
+
+# Zig Bootloader & HAL Standards
+
+- **Strict Architecture Boundary:** All `x86_64`-specific assembly, MSRs, CR0/CR3/CR4, APIC, and GDT/IDT logic MUST live strictly inside `hal/arch/x86_64/`.
+- **Portable Contract:** Expose a clean, architecture-agnostic C-ABI / Zig interface in `hal/hal.zig` (e.g., `hal.mmu.mapPage()`, `hal.cpu.halt()`, `hal.irq.acknowledge()`) so `aarch64` and `riscv64` can implement the exact same contract later.
+- **Safety:** Always use `volatile` pointers for MMIO registers, explicit alignment (`align(4096)`), and packed structs with compile-time size assertions (`comptime { std.debug.assert(@sizeOf(...) == ...); }`).
+- **No Hidden Allocations:** Boot and HAL layers must operate with deterministic memory passed explicitly from the UEFI memory map.

@@ -1,0 +1,16 @@
+# Build & Compiler Artifacts
+/build/
+/target/
+/zig-cache/
+/zig-out/
+/.zig-cache/
+*.o
+*.bin
+*.img
+*.iso
+*.efi
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,13 @@
+---
+description: Rules for the Rust Microkernel (#![no_std])
+globs: ["kernel/**/*.rs"]
+alwaysApply: false
+---
+
+# Rust Microkernel Standards
+
+- **Environment:** Strictly `#![no_std]` and `#![no_main]`. Never import `std`.
+- **No Arch Leakage:** `kernel/` must NEVER contain `asm!`, `x86_64` crate calls, or raw port I/O. Always call into the Zig HAL FFI boundary (`hal_*` functions).
+- **Unsafe Discipline:** Minimize `unsafe` blocks. Every single `unsafe` block MUST have a `// SAFETY:` comment explaining the exact invariants upheld.
+- **Zero-Copy & Capabilities:** Design IPC structs (`#[repr(C)]`) to pass capability descriptors and physical page frame references rather than copying byte slices.
+- **Error Handling:** Never `panic!` on recoverable user-space or driver errors—return typed `KernelError` enums and isolate failing user-space processes.

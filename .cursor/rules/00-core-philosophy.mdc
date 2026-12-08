@@ -1,0 +1,15 @@
+---
+description: Core architectural rules, zero-legacy policy, and adversarial engineering protocol for AetherOS
+alwaysApply: true
+---
+
+# AetherOS Core Rules
+
+- Read `AGENTS.md` and `ARCHITECTURE.md` before proposing structural changes.
+- **Zero Legacy:** Reject any pattern designed for BIOS, 32-bit x86, mechanical HDDs, or monolithic kernels.
+- **Challenge Everything:** Before implementing a feature, explicitly list:
+  1. Potential flaws or simpler alternatives.
+  2. Memory safety / concurrency / hardware quirk risks.
+  3. Impact on future `ARM64` and `RISC-V` portability.
+- **Document Decisions:** For any major architectural choice (e.g., IPC message format, page table layout, capability encoding), offer to create a concise ADR in `docs/ADR/NNN-title.md`.
+- **Communication:** Write all code, comments, and docs in English, but explain reasoning and trade-offs to the user in clear Brazilian Portuguese.
